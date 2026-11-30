@@ -62,6 +62,10 @@ class HDCoreSpawnHandler : HDCoreStaticEventHandler {
                 if (name && mapBlacklist.find(name) == mapBlacklist.size()) mapBlacklist.push(name);
                 break;
             }
+            case 'clearSpawnHandlerMapBlacklist': {
+               	mapBlacklist.clear();
+                break;
+            }
             case 'newSpawnTable': {
                 let spawnName   = cmd.getParamValue("spawnName");
                 let tableName   = cmd.hasParam("tableName") ? cmd.getParamValue("tableName") : spawnName;
