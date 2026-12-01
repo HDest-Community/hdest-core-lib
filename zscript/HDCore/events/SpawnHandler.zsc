@@ -63,7 +63,11 @@ class HDCoreSpawnHandler : HDCoreStaticEventHandler {
                 break;
             }
             case 'clearSpawnHandlerMapBlacklist': {
-               	mapBlacklist.clear();
+                mapBlacklist.clear();
+                break;
+            }
+            case 'clearSpawnHandlerThingBlacklist': {
+                thingBlacklist.clear();
                 break;
             }
             case 'newSpawnTable': {
