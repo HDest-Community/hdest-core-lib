@@ -1,5 +1,6 @@
 class HDCoreLineTraceData {
     int hitType;
+    Vector3 hitLocation;
 
     double distance;
 
@@ -11,22 +12,24 @@ class HDCoreLineTraceData {
         let data = new ('HDCoreLineTraceData');
 
         if (data) {
-            data.hitType   = newData.hitType;
-            data.distance  = newData.distance;
-            data.hitActor  = newData.hitActor;
-            data.hitLine   = newData.hitLine;
-            data.hitSector = newData.hitSector;
+            data.hitType     = newData.hitType;
+            data.hitLocation = newData.hitLocation;
+            data.distance    = newData.distance;
+            data.hitActor    = newData.hitActor;
+            data.hitLine     = newData.hitLine;
+            data.hitSector   = newData.hitSector;
         }
 
         return data;
     }
 
     HDCoreLineTraceData Update(FLineTraceData newData) {
-        hitType   = newData.hitType;
-        distance  = newData.distance;
-        hitActor  = newData.hitActor;
-        hitLine   = newData.hitLine;
-        hitSector = newData.hitSector;
+        hitType     = newData.hitType;
+        hitLocation = newData.hitLocation;
+        distance    = newData.distance;
+        hitActor    = newData.hitActor;
+        hitLine     = newData.hitLine;
+        hitSector   = newData.hitSector;
 
         return self;
     }
