@@ -59,12 +59,24 @@ extend struct HDCore {
     }
 
     private static clearscope void DoLog(int level, string message) {
-        Console.debugPrintf(level / 100, message);
+
+        int printLevel = 0;
+        
+        // If the log level doesn't meet the threshold, mark to not notify.
+        if (level > CVar.GetCVar('hdc_logging_notify').GetInt()) printLevel |= PRINT_NONOTIFY;
+
+        // Determine whether or not the log should be written to the log file or not.
+        let logFile = CVar.GetCVar('hdc_logging_logto').GetInt();
+        if (logFile > 0) printLevel |= PRINT_LOG;
+        else if (logFile < 0) printLevel |= PRINT_NOLOG;
+        else printLevel |= int(clamp(6 - (level * 0.01), 0, 4));
+
+        Console.printfEx(printLevel, message);
     }
 
     static clearscope bool ShouldLog(name ns, int level) {
-        let lvl = max(CVar.GetCVar('developer').GetInt(), CVar.GetCVar('hd_debug').GetInt(), CVar.GetCVar('hdc_logging_level').GetInt() / 100);
-        return level > 0 && (level / 100) <= lvl;
+        let lvl = max(CVar.GetCVar('developer').GetInt(), CVar.GetCVar('hd_debug').GetInt(), CVar.GetCVar('hdc_logging_level').GetInt() * 0.01);
+        return level > 0 && ((level * 0.01) <= lvl);
     }
 
     static clearscope string GetLogTimestamp() {

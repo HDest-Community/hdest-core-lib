@@ -17,12 +17,14 @@ HDC_LOG_COLOR_TRACE             = "\c[darkgray]";
 HDC_LOG_COLOR_LOG               = "\c-";
 
 // Menu Labels
-HDC_COMMANDS                    = "HDCINFO Command Menus";
-HDC_FEATURES                    = "Feature Toggles";
-HDC_LOGGING_LEVEL               = "Logging Level";
-HDC_MENU                        = "\c[gold][ WIP ]\c- \c[olive]Ⓗ\c- HDCoreLib Options";
-HDC_PRESPAWN_THRESHOLD          = "Map Pre-Spawn Tic Limit";
-HDC_RANDOM_MODE                 = "Random Mode";
+HDC_COMMANDS                      = "HDCINFO Command Menus";
+HDC_FEATURES                      = "Feature Toggles";
+HDC_LOGGING_LEVEL                 = "Logging Level (Console)";
+HDC_LOGGING_NOTIFY                = "Logging Level (Screen)";
+HDC_LOGGING_LOGTO                 = "Where to log";
+HDC_MENU                          = "\c[gold][ WIP ]\c- \c[olive]Ⓗ\c- HDCoreLib Options";
+HDC_PRESPAWN_THRESHOLD            = "Map Pre-Spawn Tic Limit";
+HDC_RANDOM_MODE                   = "Random Mode";
 HDC_RESETALLOPTIONS             = "Reset all options for HDCoreLib";
 HDC_SECTOR_SPAWNER_SAMPLE_DIST  = "Sector Sampling Distance (in metres)";
 HDC_SECTOR_SPAWNER_SAMPLE_TRIES = "Sector Sampling Attempts (per point)";

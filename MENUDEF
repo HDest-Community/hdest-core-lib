@@ -3,6 +3,8 @@ OptionMenu "HDCoreLibMenu" {
 	StaticText ""
 
 	Option "$HDC_LOGGING_LEVEL", "hdc_logging_level", "LoggingLevels"
+	Option "$HDC_LOGGING_NOTIFY", "hdc_logging_notify", "LoggingLevels"
+	Option "$HDC_LOGGING_LOGTO", "hdc_logging_logto", "LogTo"
 	StaticText ""
 	
 	Option "$HDC_RANDOM_MODE", "hdc_random_mode", "RandomMode"
@@ -36,6 +38,12 @@ AddOptionMenu "OptionsMenu" {
 
 AddOptionMenu "HDAddonMenu" {
 	Submenu "$HDC_MENU", "HDCoreLibMenu"
+}
+
+OptionValue "LogTo" {
+    -1, "Console Only"
+     0, "Both"
+     1, "Log File Only"
 }
 
 OptionValue "OnOffAuto" {
