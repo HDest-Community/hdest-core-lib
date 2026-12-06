@@ -3,33 +3,45 @@ OptionMenu "HDCoreLibMenu" {
 	StaticText ""
 
 	Option "$HDC_LOGGING_LEVEL", "hdc_logging_level", "LoggingLevels"
+	Tooltip "$HDC_TOOLTIP_LOGGING_LEVEL"
 	Option "$HDC_LOGGING_NOTIFY", "hdc_logging_notify", "LoggingLevels"
+	Tooltip "$HDC_TOOLTIP_LOGGING_NOTIFY"
 	Option "$HDC_LOGGING_LOGTO", "hdc_logging_logto", "LogTo"
+	Tooltip "$HDC_TOOLTIP_LOGGING_LOGTO"
 	StaticText ""
 	
 	Option "$HDC_RANDOM_MODE", "hdc_random_mode", "RandomMode"
+	Tooltip "$HDC_TOOLTIP_RANDOM_MODE"
 	TextField "$HDC_USER_SEED", "hdc_user_seed"
+	Tooltip "$HDC_TOOLTIP_RANDOM_USER_SEED"
 	StaticText ""
 	StaticText ""
 
 	Slider "$HDC_PRESPAWN_THRESHOLD", "hdc_prespawn_threshold", 1, 1050, 1, 0
+	Tooltip "$HDC_TOOLTIP_PRESPAWN_THRESHOLD"
 	Slider "$HDC_SECTOR_SPAWNER_SAMPLE_DIST", "hdc_sector_spawner_sampleRate", 0.5, 10, 0.1, 1
+	Tooltip "$HDC_TOOLTIP_PRESPAWN_SAMPLE_DIST"
 	Slider "$HDC_SECTOR_SPAWNER_SAMPLE_TRIES", "hdc_sector_spawner_sampleTries", 1, 100, 1, 0
+	Tooltip "$HDC_TOOLTIP_PRESPAWN_SAMPLE_TRIES"
 	StaticText ""
 	StaticText ""
 
     StaticText "$HDC_FEATURES"
 	Option "$HDC_SECTOR_SPAWNERS", "hdc_sector_spawners", "OnOffAuto"
+	Tooltip "$HDC_TOOLTIP_SECTOR_SPAWNERS"
 	Option "$HDC_STAT_TRACKERS", "hdc_stat_trackers", "OnOff"
+	Tooltip "$HDC_TOOLTIP_STAT_TRACKERS"
 	StaticText ""
 	StaticText ""
 
     StaticText "$HDC_COMMANDS"
     Submenu "$HDC_SPAWNING_MENU", "HDCoreSpawnTableMenu"
+	Tooltip "$HDC_TOOLTIP_SPAWNING_MENU"
 	StaticText ""
 	StaticText ""
 
 	SafeCommand "$HDC_RESETALLOPTIONS", "hdc_reset_cvars"
+	Tooltip "$HDC_TOOLTIP_RESETALLOPTIONS"
 }
 
 AddOptionMenu "OptionsMenu" {
