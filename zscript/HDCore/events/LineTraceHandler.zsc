@@ -27,6 +27,8 @@ class HDCoreLineTraceHandler : EventHandler {
                 } else {
                     data[i] = HDCoreLineTraceData.create(traceData);
                 }
+
+                if (hd_debug > 2) for (let j = 0.0; j <= 1.0; j += 0.01) HDF.Particle(plr, 0xFFFFFF, HDGMVectorUtil.lerpVec3(plr.pos + (0, 0, plr.height * HDCONST_EYEHEIGHT), traceData.hitLocation, j));
             }
         }
     }
