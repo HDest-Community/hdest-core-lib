@@ -1,0 +1,6 @@
+extend struct HDCore {
+
+    static clearscope Vector3 getFacingAngle(Actor a) {
+        return (cos(a.angle) * cos(a.pitch), sin(a.angle) * cos(a.pitch), -sin(a.pitch));
+    }
+}

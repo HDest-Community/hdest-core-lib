@@ -40,6 +40,7 @@ version "4.14"
 // HDCoreLib
 #include "zscript/HDCore/HDCore.zsc"
 #include "zscript/HDCore/debug/Debug.zsc"
+#include "zscript/HDCore/helpers/ActorHelpers.zsc"
 #include "zscript/HDCore/helpers/ClassHelpers.zsc"
 #include "zscript/HDCore/helpers/ColorHelpers.zsc"
 #include "zscript/HDCore/helpers/CVarHelpers.zsc"

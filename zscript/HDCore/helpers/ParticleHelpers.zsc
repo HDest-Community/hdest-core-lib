@@ -46,11 +46,7 @@ extend struct HDCore {
         // precalculate position and velocity vectors only once
         // hopefully moving these out of the loop improves performance
         // Angular vector of particle spawn
-        let pVec = (
-            cos(caller.pitch) * cos(caller.angle),
-            cos(caller.pitch) * sin(caller.angle),
-            sin(-caller.pitch)
-        );
+        let pVec = HDCore.getFacingAngle(caller);
 
         // Make laser particles larger for players wearing NVGs, and IR lasers visible
         double sizeFactor = (caller is 'HDPlayerPawn') ? 0.5 : 1.0;
@@ -112,11 +108,7 @@ extend struct HDCore {
         beam.lineTrace(beam.angle, beam.args[DynamicLight.LIGHT_INTENSITY], beam.pitch, TRF_THRUACTORS, data: flTrace);
 
         // Angular vector of particle spawn
-        vector3 pVec = (
-            cos(beam.pitch) * cos(beam.angle),
-            cos(beam.pitch) * sin(beam.angle),
-            sin(-beam.pitch)
-        );
+        vector3 pVec = HDCore.getFacingAngle(beam);
 
         // Create Particle Params
         FSpawnParticleParams params;
