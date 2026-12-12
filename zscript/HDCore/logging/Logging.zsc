@@ -8,16 +8,16 @@ enum HDCoreLoggingLevels {
 
 extend struct HDCore {
 
-    static play void LogPlay(name ns = '', int level = LOGGING_INFO, string message = "", actor recip = null) {
+    static play bool LogPlay(name ns = '', int level = LOGGING_INFO, string message = "", actor recip = null) {
         // TODO: Leverage Namespace beyond message injection
         // if (ns == '') {}
         
         // If the message being logged is more granular than the desired level, quit.
         // TODO: refactor to service to get logging level?
-        if (!ShouldLog(ns, level)) return;
+        if (!ShouldLog(ns, level)) return false;
 
         // If the message is empty, quit.
-        if (message == "") return;
+        if (message == "") return false;
 
         // Build Log Message
         let msg = FormatLogMessage(ns, level, message);
@@ -26,36 +26,39 @@ extend struct HDCore {
         // otherise simply write to the console
         if (recip && recip is 'PlayerPawn') recip.A_Log(msg, true);
         else DoLog(level, msg);
+		return true;
     }
 
-    static ui void LogUI(name ns = '', int level = LOGGING_INFO, string message = "") {
+    static ui bool LogUI(name ns = '', int level = LOGGING_INFO, string message = "") {
         // TODO: Leverage Namespace beyond message injection
         // if (ns == '') {}
         
         // If the message being logged is more granular than the desired level, quit.
         // TODO: refactor to service to get logging level?
-        if (!ShouldLog(ns, level)) return;
+        if (!ShouldLog(ns, level)) return false;
 
         // If the message is empty, quit.
-        if (message == "") return;
+        if (message == "") return false;
 
         // Build Log Message
         DoLog(level, FormatLogMessage(ns, level, message));
+		return true;
     }
 
-    static clearscope void Log(name ns = '', int level = LOGGING_INFO, string message = "") {
+    static clearscope bool Log(name ns = '', int level = LOGGING_INFO, string message = "") {
         // TODO: Leverage Namespace beyond message injection
         // if (ns == '') {}
         
         // If the message being logged is more granular than the desired level, quit.
         // TODO: refactor to service to get logging level?
-        if (!ShouldLog(ns, level)) return;
+        if (!ShouldLog(ns, level)) return false;
 
         // If the message is empty, quit.
-        if (message == "") return;
+        if (message == "") return false;
 
         // Build Log Message
         DoLog(level, FormatLogMessage(ns, level, message));
+		return true;
     }
 
     private static clearscope void DoLog(int level, string message) {
